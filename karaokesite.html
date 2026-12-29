@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="width=device-width, initial-scale=1.0">
+    <title>Document Title</title>
+    <!-- Optional: Link to a CSS file -->
+    <link rel="karaokesite" href="style.css">
+</head>
+<body>
+    <h1>Welcome to Evan's super awesome karaoke</h1>
+    <p>very cool</p>
+
+   <iframe 
+    width="1050" height="700"
+    id="my-video-frame"
+    src="https://www.youtube.com/embed/axlpe_CN9SI" 
+    referrerpolicy="strict-origin-when-cross-origin">
+
+    </iframe>
+    
+
+     <label for="yt-input">Paste a YouTube link:</label>
+  <input type="text" id="yt-input" placeholder="https://youtube.com..." />
+  <div id="embed-container"></div>
+
+  <script>
+
+    const myIframe = document.getElementById('my-video-frame');
+
+    const input = document.getElementById('yt-input');
+    const container = document.getElementById('embed-container');
+
+    // Extracts the 11-character YouTube video ID from common URL formats
+    function extractYouTubeId(url) {
+      const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regex);
+      return match ? match[1] : null;
+    }
+
+    input.addEventListener('paste', (event) => {
+      // Read the pasted text directly from the clipboard event
+      const pastedText = (event.clipboardData || window.clipboardData).getData('text');
+      const videoId = extractYouTubeId(pastedText);
+      console.log(videoId);
+
+      console.log(videoId == null)
+        
+      if (videoId) {
+        // Safely build the iframe element
+        myIframe.referrerPolicy="strict-origin-when-cross-origin" 
+
+        myIframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        
+        myIframe.src = `https://www.youtube.com/embed/{videoId}`;
+        console.log(`https://www.youtube.com/embed/{videoId}`);
+        
+        
+      }
+    });
+  </script>
+
+    <!-- Optional: Link to a JavaScript file -->
+    <!-- <script src="script.js"></script> -->
+</body>
+</html>Í
